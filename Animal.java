@@ -129,7 +129,7 @@ class Fish extends Osteichthyes {
 // 1.4 แก้ไข ThaiRidgeBack ให้สืบทอดจาก Sealed Class ได้
 // กฎคือลูกของ Sealed Class ต้องเป็น final, sealed หรือ non-sealed
 // เลือกใช้ final เพราะเป็นพันธุ์เฉพาะแล้ว ไม่น่าจะมีลูกต่อ
-final class ThaiRidgeBack extends Dog {
+non-sealed class ThaiRidgeBack extends Dog {
     private String origin;
 
     public ThaiRidgeBack(Color color, Size size, int numberBabies, boolean fierce, String origin) {
@@ -150,6 +150,21 @@ final class ThaiRidgeBack extends Dog {
         System.out.println("Origin: " + origin);
     }
 }
+
+final class BullDog extends ThaiRidgeBack {
+
+    public BullDog(Color color, Size size, int numberBabies, boolean fierce, String origin) {
+        super(color, size, numberBabies, fierce, origin);
+    }
+    
+    @Override
+    public void info() {
+    System.out.println("__BullDog__");
+    super.info();
+}
+
+}
+
 
 // 1.3 แก้ไข HummingBird เป็น Final Class
 final class HummingBird extends Bird {
@@ -213,5 +228,16 @@ public class App {
         fish.info();
         fish.swim();
         fish.showLocation();
+        
+        BullDog bullDog = new BullDog(
+                Color.BROWN,
+                Size.MEDIUM,
+                4,
+                true,
+                "England"
+        );
+
+        bullDog.info();        // เรียก method จาก ThaiRidgeBack
+        bullDog.showOrigin();
     }
 }
